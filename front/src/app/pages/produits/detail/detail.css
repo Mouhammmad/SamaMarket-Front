@@ -195,3 +195,22 @@ grid-template-columns:1fr;
     background:#1e47a1;
 
 }
+
+@media(max-width:640px){
+    .detail-page{
+        padding:18px 12px 28px;
+    }
+
+    .top{
+        gap:22px;
+        margin-bottom:28px;
+    }
+
+    .modal-footer{
+        flex-direction:column;
+    }
+
+    .modal-footer .btn{
+        width:100%;
+    }
+}
