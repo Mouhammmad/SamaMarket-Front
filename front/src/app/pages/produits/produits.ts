@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Catalogue } from './catalogue/catalogue';
 import { ProduitCard } from './catalogue/components/produit-card/produit-card';
 import { VendeurProduits } from '../../core/services/vendeur-produits';
+import { PanierService } from '../../core/services/panier';
 import { Produit } from '../../core/models/produit';
 
 @Component({
@@ -17,9 +18,11 @@ export class Produits implements OnInit {
 
   produitsVendeurs: Produit[] = [];
   chargementVendeurs = false;
+  messagePanier = '';
 
   constructor(
     private vendeurProduitsService: VendeurProduits,
+    private panierService: PanierService,
     private router: Router,
     private changeDetectorRef: ChangeDetectorRef
   ) {}
@@ -54,7 +57,19 @@ export class Produits implements OnInit {
   }
 
   ajouterAuPanier(id: number): void {
-    console.log('Produit ajouté au panier', id);
+    this.messagePanier = '';
+
+    this.panierService.ajouterProduit(id).subscribe({
+      next: (response: any) => {
+        this.messagePanier = response?.message || 'Produit ajouté au panier avec succès.';
+        this.panierService.chargerNombreArticles();
+        this.changeDetectorRef.markForCheck();
+      },
+      error: (err: any) => {
+        this.messagePanier = err?.error?.detail || err?.error?.erreur || 'Impossible d’ajouter le produit au panier.';
+        this.changeDetectorRef.markForCheck();
+      }
+    });
   }
 
   toggleFavori(id: number): void {

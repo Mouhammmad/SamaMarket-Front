@@ -354,6 +354,7 @@ export class Catalogue implements OnInit {
 
         next:(response:any)=>{
             this.messagePanier = response?.message || 'Produit ajouté au panier avec succès.';
+          this.panierService.chargerNombreArticles();
         },
         error:(err:any)=>{
             console.error('Erreur ajout panier', err);
