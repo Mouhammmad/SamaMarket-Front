@@ -18,6 +18,15 @@
   color: #ffffff;
 }
 
+.footer-brand .brand-logo {
+  display: block;
+  width: 205px;
+  height: 120px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+}
+
 .footer-brand .brand span {
   color: #fb8b11;
 }
@@ -79,6 +88,42 @@
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .home-footer {
+    padding: 34px 16px 24px;
+  }
+
+  .footer-top {
+    gap: 28px;
+    margin-bottom: 26px;
+  }
+
+  .footer-brand .brand-logo {
+    width: 160px;
+    height: 84px;
+  }
+
+  .footer-copy {
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .footer-links a {
+    padding: 3px 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 1080px) {

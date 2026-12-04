@@ -16,8 +16,17 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 0;
     letter-spacing: 1px;
+}
+
+.logo img {
+    display: block;
+    width: 190px;
+    height: 90px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
 }
 
 .green {
@@ -78,4 +87,61 @@
     padding:12px 24px;
     border-radius:12px;
     font-weight:700;
+}
+
+@media (max-width: 760px) {
+    .header {
+        padding: 10px 0 14px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    .logo {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+    }
+
+    .logo img {
+        width: 142px;
+        height: 58px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .actions .btn {
+        padding: 9px 11px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .login-btn {
+        padding: 9px 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0 4px;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu a {
+        flex: 0 0 auto;
+        font-size: 14px;
+        padding: 6px 2px;
+    }
 }

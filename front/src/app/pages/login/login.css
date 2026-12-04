@@ -31,6 +31,21 @@
     color:#f97316;
 }
 
+.logo img,
+.brand img{
+    display:block;
+    width:165px;
+    height:78px;
+    object-fit:contain;
+    object-position:center;
+    border-radius:8px;
+}
+
+.brand img{
+    width:300px;
+    height:205px;
+}
+
 .back-home{
 
     text-decoration:none;
@@ -540,7 +555,7 @@ button:active{
 
     flex-direction:column;
     width:100%;
-    min-height:auto;
+    min-height:0;
 
 }
 
@@ -781,6 +796,7 @@ button:active{
 
     z-index:5;
 
+    -webkit-backdrop-filter:blur(12px);
     backdrop-filter:blur(12px);
 
     background:rgba(255,255,255,.96);

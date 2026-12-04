@@ -49,7 +49,16 @@ app-catalogue-filter {
 }
 
 @media (max-width: 700px) {
+  .catalogue-layout {
+    gap: 16px;
+  }
+
   .catalogue-content {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  app-catalogue-filter {
+    width: 100%;
   }
 }

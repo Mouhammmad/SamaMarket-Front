@@ -4,9 +4,14 @@ body {
   font-family: Arial, sans-serif;
   background: #f5f7fb;
   color: #102a43;
+  overflow-x: hidden;
 }
 
 * {
   box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
 }
 

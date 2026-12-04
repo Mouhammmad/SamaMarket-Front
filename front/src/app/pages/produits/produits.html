@@ -1,4 +1,8 @@
 <div class="produits-page">
+  <div *ngIf="messagePanier" class="message-panier" role="status">
+    {{ messagePanier }}
+  </div>
+
   <section class="catalogue-section">
     <app-catalogue></app-catalogue>
   </section>
